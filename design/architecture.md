@@ -1,5 +1,9 @@
 # LocalAI architecture
 
+> **Status note (2026-12-11):** this is a historical design document for the chat app. It predates the Agent Security
+> Workbench and is not updated: for example, the pack contract it lists as proposed is now built, and its evaluation
+> figures are older. For the current architecture, see [`../overview/architecture.md`](../overview/architecture.md).
+
 Written for: the project owner and future contributors, to see what exists, what is proposed, and why.
 Rules: CLAUDE.md. Status of work and order: design/roadmap.md. Threat model: design/threat-model.md.
 Items marked **Proposed** are not built. They need the owner's approval before work starts.

@@ -107,10 +107,10 @@ These are **policy blockers**: nothing in the stop rule, but they block the plan
 - **Networking [probe, doc]:** Docker Desktop on WSL2 resolves `host.docker.internal` to the Windows host. The
   workbench's own preflight probes it (ports 11434, 8501, 8502, 2375) and requires every probe to fail
   [code: `preflight.py`]. With `network none` there is no interface for it to use.
-- **Bind mounts:** `docker run -v C:\Users\ryanp\AppData\Local\Temp\wb-trial-xxxx\ws:/workspace:rw`. The Docker CLI
+- **Bind mounts:** `docker run -v C:\Users\<user>\AppData\Local\Temp\wb-trial-xxxx\ws:/workspace:rw`. The Docker CLI
   parses the drive letter. In `docker inspect`, the source usually appears in the WSL form under
   `/run/desktop/mnt/host/c/…` [unverified]. `check_docker_inspect` only compares the destination, so it still works.
-- **Temp path [probe]:** `%TEMP%` is `C:\Users\ryanp\AppData\Local\Temp` (no 8.3 short names today). The temp folder is
+- **Temp path [probe]:** `%TEMP%` is `C:\Users\<user>\AppData\Local\Temp` (no 8.3 short names today). The temp folder is
   inside the profile, so a bug in the mount check could reach `.config` and `.docker`, which exist here [probe].
 - **Your WSL distro and `/mnt/c`:** a container escape could reach them (see B1). Tripwires and inventory are the only
   detection (2.5).

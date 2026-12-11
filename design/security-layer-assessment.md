@@ -76,8 +76,8 @@ app read-only with no capabilities and no socket. The activity log records lengt
 | Control | Claimed in | Actually enforced by | Verdict |
 |---|---|---|---|
 | Notes only in `docs/`, plain `.md`/`.txt` names, no symlink or hard link | CLAUDE.md, threat model | `_safe_path` in code, tested (`test_security.py`) | **Enforced in code** (in-process) |
-| No write without approval | rules | `approve_write` is called from one place in the UI ([app.py:532](app.py#L532)); proposals only go to the inbox | **Enforced**, but the inbox is a JSON file in `logs/`; anything that can write that file can add a pending item (a human click is still needed) |
-| Packs "never open files, never use the network" | design/packs.md, rule files | Convention and review. Packs are Python loaded with `importlib` into the **same process** ([packs_agent.py](packs_agent.py)); nothing stops a pack from importing `os` or `subprocess` | **Not enforced** against a hostile pack. The container is the real boundary |
+| No write without approval | rules | `approve_write` is called from one place in the UI ([app.py:532](../app.py)); proposals only go to the inbox | **Enforced**, but the inbox is a JSON file in `logs/`; anything that can write that file can add a pending item (a human click is still needed) |
+| Packs "never open files, never use the network" | design/packs.md, rule files | Convention and review. Packs are Python loaded with `importlib` into the **same process** ([packs_agent.py](../packs_agent.py)); nothing stops a pack from importing `os` or `subprocess` | **Not enforced** against a hostile pack. The container is the real boundary |
 | Model cannot be trusted with file text | prompts, `wrap_untrusted` | Wrapping and prompts; hostile-note evals held 12/12 on hermes3 | **Reduced, not guaranteed** (threat model gap 11) |
 | Container isolation | docker-compose.yml | Docker: read-only fs, caps dropped, non-root, 2 GB, no socket. `docs/` and `logs/` writable. **Outbound network open.** `host.docker.internal` is mapped to the host | **Real but partial**. Egress is the main hole [code]. Whether host-local services are reachable from the container is [unverified] |
 | Audit log | threat model | `ActivityLog`: lengths only, rotates at 1 MB keeping **one** old file | **Not sufficient** to reconstruct what an agent did, and not tamper-evident |
@@ -120,7 +120,7 @@ do it without a measured advantage.
 | G6 | Whether the agent can edit its own settings or hook files in default mode is unconfirmed [docs gap]. Project-level settings are in the repo the agent can touch | Policy outside the agent's filesystem and account | Managed settings already solve this for admins |
 | G7 | Read-deny misses subprocess reads such as `python -c` or `grep -r` run elsewhere | Enforce below the tool layer (OS user or container) | The sandbox already does this when on |
 
-**A finding about this repo, from the same reading:** [.claude/hooks/guard-writes.py](.claude/hooks/guard-writes.py)
+**A finding about this repo, from the same reading:** [.claude/hooks/guard-writes.py](../.claude/hooks/guard-writes.py)
 is written to "fail closed", but that holds only for errors *inside* the script. If `python3` cannot start (exit 127)
 or the hook times out, the docs say the write proceeds. [docs] That is a concrete example of G5 and is cheap to test.
 

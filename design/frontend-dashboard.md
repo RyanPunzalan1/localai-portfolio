@@ -1,5 +1,9 @@
 # Security Evaluation Dashboard: frontend design (proposal)
 
+> **Status note (2026-12-11):** this is the original proposal, kept as written. The dashboard has since been built in
+> [`../dashboard/`](../dashboard/), with overview, live, comparison, reports, experiments, models and readiness views.
+> For what is implemented and tested, see the [README](../README.md#what-i-built).
+
 Status: proposal, awaiting approval. Nothing is implemented yet.
 Owner: frontend session. Visual reference: the user's "Security Overview" mockup (illustrative only; its figures are not data).
 

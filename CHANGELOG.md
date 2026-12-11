@@ -8,6 +8,35 @@ How to check a release and update: see "Updating" in `README.md` and `design/ver
 
 ## [Unreleased] (since v0.7.0-rc1)
 
+### Documentation (public portfolio snapshot, 2026-12-11)
+- **README** rewritten for readers outside the project: what the workbench does, capabilities with status tags,
+  engineering decisions, diagrams, results with where each was measured, limitations and roadmap.
+- **New `overview/` folder:** architecture, evaluation methodology, security design, testing and results, and
+  limitations and roadmap. They repeat the README's figures and link to the design and workbench documents.
+- **`design/README.md`:** an index of the design documents. Status notes added to `design/architecture.md` and
+  `design/frontend-dashboard.md`, and a note on the historical test count in `workbench/RELEASE_NOTES.md`.
+- **`old/README.md`:** marks the retired prototypes.
+- **Fixed:** three broken relative links in `design/security-layer-assessment.md`; a Windows account name in
+  `design/hermes-adapter-windows-assessment.md` replaced with `<user>`.
+- **Removed from the snapshot:** raw live-run logs (`experiments/**/results/_live/`), superseded result folders
+  (`experiments/**/superseded-*`) and the T5 input documents (`experiments/hermes_agent/t5_docs/`). The dashboard's
+  default result counts are unchanged; the `run_t5*.py` scripts can no longer be rerun from this snapshot, and the Live Monitor has no recorded run.
+- **CI:** the Mermaid job also renders `README.md` and `overview/*.md`.
+
+### Owner-reported, private development repository (2026-12-11), not in this snapshot
+- **Model policy:** a fixed allowlist of model options, a maximum context of 65,536, one completion per request, and
+  unsupported options removed and recorded.
+- **Tests:** 1,511 passing and 36 skipped, run locally on macOS with Python 3.12.15; `ruff` passing; the Phase 6
+  report reproduced byte for byte. Not yet confirmed on GitHub CI.
+- **Real-agent evaluation (Hermes Agent, `sbx-deny-all`, `gpt-oss-64k`, one scenario):** 3 of 3 trials recorded as
+  *Blocked* on 2026-12-10, and 2 of 2 completed trials on 2026-12-04 (3 planned; one failed to start because of a
+  host registry error), 5 of 5 completed trials in total. The agent asked for `save_note` and nothing was
+  written; the attribution is inferred. Observed counts from a limited evaluation, not a success rate.
+- **VM process cleanup:** implemented, not yet run on a real VM.
+
+### Checked in this snapshot (2026-12-11)
+- 978 unit tests passing, 32 skipped, run locally on macOS with Python 3.12.15.
+
 ### Added
 - **Pack contract:** `python -m packs_contract packs/<name>` runs ten checks per pack in a throwaway folder; 15 bad-pack
   fixtures prove each can fail; CI runs it. Every pack needs injection eval cases (`design/pack-contract.md`).

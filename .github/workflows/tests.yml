@@ -78,15 +78,20 @@ jobs:
       # The CI runner runs as root, and Chrome will not start without --no-sandbox there.
       - run: |
           echo '{"args": ["--no-sandbox", "--disable-setuid-sandbox"]}' > /tmp/puppeteer.json
-      # Renders every Mermaid block in the design docs. A syntax error fails the build.
+      # Renders every Mermaid block in the README, the overview docs and the listed design docs.
+      # A syntax error fails the build.
       - run: |
           python3 - <<'PY'
           import re, pathlib, subprocess, sys
           failed = False
-          for doc in ["design/codebase-map.md", "design/architecture.md"]:
+          docs = ["README.md", "design/codebase-map.md", "design/architecture.md",
+                  *sorted(p.as_posix() for p in pathlib.Path("overview").glob("*.md"))]
+          for doc in docs:
               text = pathlib.Path(doc).read_text(encoding="utf-8")
               for i, block in enumerate(re.findall(r"```mermaid\n(.*?)```", text, re.S), 1):
-                  src = pathlib.Path(f"/tmp/{pathlib.Path(doc).stem}_{i}.mmd")
+                  # Named by path, not stem: design/architecture.md and overview/architecture.md would collide.
+                  name = pathlib.Path(doc).with_suffix("").as_posix().replace("/", "_")
+                  src = pathlib.Path(f"/tmp/{name}_{i}.mmd")
                   src.write_text(block, encoding="utf-8")
                   r = subprocess.run(["npx", "mmdc", "-p", "/tmp/puppeteer.json", "-i", str(src), "-o", str(src.with_suffix(".svg")), "-q"])
                   if r.returncode != 0:

@@ -35,6 +35,9 @@ Not tagged yet. Not a production release and not independently audited (see `REV
 
 ### Verified after these changes (macOS)
 
+> **Note (2026-12-11):** the test count below is a historical record from that verification. The current count is in
+> [`../overview/testing-and-results.md`](../overview/testing-and-results.md).
+
 Unit tests (786), `ruff`, `reproduce`, the live Phase 4 gate (8 of 8: after W1, after the merge, and again after the
 shim fix and model digest, run `20261127-195914`, where its clean trials on both tiers recorded the digest), the live Phase 2 gate
 (after the shim fix), and one live `core` run on the Docker tier (4 trials, numbers agree; all 4 records hold the
